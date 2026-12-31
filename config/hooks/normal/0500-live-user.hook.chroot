@@ -1,0 +1,24 @@
+#!/bin/sh
+# Sakura Linux: ライブセッションユーザー 'sakura' を作成
+#   - オートログイン (LightDM設定は includes.chroot 側)
+#   - sudo はパスワード不要 (ライブセッション中のみ)
+set -e
+
+echo "==> [sakura] ライブユーザー sakura を作成します"
+
+if ! id sakura >/dev/null 2>&1; then
+    useradd -m \
+        -G sudo,audio,video,netdev,plugdev,cdrom,dip \
+        -s /bin/bash \
+        sakura
+fi
+
+# ライブセッションのパスワード (インストール後は Calamares が別ユーザーを作る)
+echo 'sakura:sakura' | chpasswd
+
+# ライブ起動中の利便性のため sudo をパスワード無しにする
+# (ディスクにインストールした場合は Calamares が作るユーザーには適用されない)
+cat > /etc/sudoers.d/00-sakura-live <<'EOF'
+sakura ALL=(ALL) NOPASSWD: ALL
+EOF
+chmod 440 /etc/sudoers.d/00-sakura-live

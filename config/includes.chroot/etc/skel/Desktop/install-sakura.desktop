@@ -1,0 +1,14 @@
+# Sakura Linux: デスクトップに表示されるインストーラーのランチャー
+# ライブユーザー sakura は sudo NOPASSWD のため、認証なしで起動できる
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Sakura Linux をインストール
+Name[en]=Install Sakura Linux
+Comment=このコンピューターのディスクにインストールします
+Comment[en]=Install Sakura Linux to this computer's disk
+Exec=sudo calamares
+Icon=calamares
+Terminal=false
+Categories=System;
+StartupNotify=true

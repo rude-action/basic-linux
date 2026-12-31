@@ -1,0 +1,41 @@
+{
+  "policies": {
+    "Bookmarks": [
+      {
+        "Title": "Snort",
+        "URL": "https://snort.social",
+        "Folder": "Nostr",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "iris",
+        "URL": "https://iris.to",
+        "Folder": "Nostr",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "coracle",
+        "URL": "https://coracle.social",
+        "Folder": "Nostr",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "X (Twitter)",
+        "URL": "https://x.com",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Mastodon",
+        "URL": "https://joinmastodon.org/servers",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Bluesky",
+        "URL": "https://bsky.app",
+        "Placement": "toolbar"
+      }
+    ],
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true
+  }
+}

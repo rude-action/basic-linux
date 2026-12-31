@@ -1,0 +1,22 @@
+#!/bin/sh
+# Sakura Linux: 日本語ロケールの生成とデフォルト化
+set -e
+
+echo "==> [sakura] ja_JP.UTF-8 ロケールを生成します"
+
+# /etc/locale.gen で ja_JP.UTF-8 を有効化 (冪等)
+if grep -q '^# *ja_JP.UTF-8 UTF-8' /etc/locale.gen 2>/dev/null; then
+    sed -i 's/^# *ja_JP.UTF-8 UTF-8/ja_JP.UTF-8 UTF-8/' /etc/locale.gen
+elif ! grep -q '^ja_JP.UTF-8 UTF-8' /etc/locale.gen 2>/dev/null; then
+    echo 'ja_JP.UTF-8 UTF-8' >> /etc/locale.gen
+fi
+
+locale-gen
+
+cat > /etc/default/locale <<'EOF'
+# Sakura Linux: 日本語をデフォルト言語にする
+LANG=ja_JP.UTF-8
+LANGUAGE=ja
+EOF
+
+update-locale LANG=ja_JP.UTF-8

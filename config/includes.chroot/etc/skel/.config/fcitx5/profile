@@ -1,0 +1,20 @@
+# Sakura Linux: fcitx5 初期プロファイル
+# - レイアウト: 日本語 (JIS)
+# - デフォルトIM: Mozc
+# 半角/全角 キーで直接入力 <-> Mozc(かな漢字変換) を切替
+
+[Groups/0]
+Name=Default
+Default Layout=jp
+DefaultIM=mozc
+
+[Groups/0/Items/0]
+Name=keyboard-jp
+Layout=
+
+[Groups/0/Items/1]
+Name=mozc
+Layout=
+
+[GroupOrder]
+0=Default

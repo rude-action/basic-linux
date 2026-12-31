@@ -1,0 +1,18 @@
+# ===== Sakura Linux 日本語環境 =====
+# 起動直後から 半角/全角 キーで日本語入力できる状態にする
+
+# --- 日本語入力 (fcitx5 + Mozc)
+#     Mozc = Google日本語入力のオープンソース版エンジン
+fcitx5
+fcitx5-mozc
+fcitx5-config-qt
+fcitx5-frontend-all
+
+# --- 日本語フォント (Noto Sans CJK: 綺麗で定番)
+fonts-noto-cjk
+
+# --- ロケール生成
+locales
+
+# --- 入力メソッド切替基盤 (ユーザーのIM自動起動を担う)
+im-config

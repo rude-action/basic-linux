@@ -1,0 +1,25 @@
+# ===== Sakura Linux アプリケーション =====
+# 「最低限これだけ」主義。追加したければ docs/CUSTOMIZE.md 参照
+
+# --- ブラウザ (ESR版: 軽くて長期サポート / UIも日本語化)
+#     ブックマークツールバーに主要SNSを同梱 (etc/firefox/policies/)
+firefox-esr
+firefox-l10n-ja
+
+# --- スクリーンショット (PrtScrで撮影してSNSに添付)
+xfce4-screenshooter
+
+# --- 軽量テキストエディタ / アーカイバ
+mousepad
+xarchiver
+
+# --- ディスクへのインストーラー (デスクトップからGUIでインストール可能に)
+calamares
+calamares-settings-debian
+
+# --- ハードウェアファームウェア (実機のWiFi・GPU等を動かすため)
+firmware-linux
+firmware-realtek
+firmware-iwlwifi
+firmware-atheros
+firmware-brcm80211

@@ -1,0 +1,18 @@
+# ===== Sakura Linux デスクトップ (XFCE) =====
+# GNOME/KDE ではなく XFCE を採用: メモリ使用量 400MB程度で軽快
+
+xfce4
+xfce4-terminal
+
+# --- ディスプレイマネージャ (ログイン画面)
+lightdm
+lightdm-gtk-greeter
+dbus-x11
+
+# --- ファイルマネージャ拡張 (ゴミ箱・ネットワーク・アーカイブ)
+gvfs
+gvfs-backends
+thunar-archive-plugin
+
+# --- 音量コントロール (パネルアプレット)
+xfce4-pulseaudio-plugin

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Sakura Linux: JIS(日本語109)キーボード配列をデフォルトにする
+set -e
+
+echo "==> [sakura] キーボード配列を jp (JIS) に設定します"
+
+# debconf 経由で設定すると /etc/default/keyboard まで正しく書き換わる
+echo 'keyboard-configuration keyboard-configuration/xkb-keymap select jp' \
+    | debconf-set-selections
+dpkg-reconfigure -f noninteractive keyboard-configuration
+
+# コンソール (Ctrl+Alt+F1 等) 側の設定
+cat > /etc/default/console-setup <<'EOF'
+# Sakura Linux: コンソールは日本語配列・UTF-8
+ACTIVE_CONSOLES="/dev/tty[1-6]"
+CHARMAP="UTF-8"
+CODESET="lat7"
+FONTFACE="Fixed"
+FONTSIZE="8x16"
+EOF
+
+# 注意: コンソール画面での日本語(かな漢字)表示は対応外。
+#       日本語表示が必要な場面は GUI (X) を使う想定。

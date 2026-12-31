@@ -1,0 +1,18 @@
+# live-build が生成するビルド成果物
+cache/
+chroot/
+binary/
+build/
+.local/
+build.log
+
+# ISO と派生物 (*.iso だけ履歴に入れたい場合は適宜コメント解除)
+*.iso
+*.iso.zsync
+*.contents
+*.packages
+*.build_log
+*.md5
+
+# ライブセッション用の一時ファイル
+.live-build

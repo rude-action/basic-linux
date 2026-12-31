@@ -1,0 +1,18 @@
+#!/bin/sh
+# Sakura Linux: zram (圧縮メモリスワップ) のチューニング
+# ディスクスワップより先に使わせることで非力な機械でも体感を軽快にする
+set -e
+
+echo "==> [sakura] zram をチューニングします"
+
+cat > /etc/default/zramswap <<'EOF'
+# Sakura Linux: zram 設定
+#   ALGO     : 圧縮アルゴリズム (zstd = 高圧縮・高速)
+#   PERCENT  : zram デバイス容量 (物理メモリの 50%)
+#   PRIORITY : スワップ優先度 (100 = ディスクスワップより優先)
+ALGO=zstd
+PERCENT=50
+PRIORITY=100
+EOF
+
+systemctl enable zramswap.service

@@ -1,0 +1,35 @@
+# ===== Sakura Linux ベースシステム =====
+
+# --- ライブ起動 (USB/CDから直接起動する仕組み)
+live-boot
+live-boot-initramfs-tools
+live-config
+live-config-systemd
+live-tools
+systemd-sysv
+
+# --- 基本ユーティリティ
+sudo
+less
+nano
+htop
+pciutils
+usbutils
+curl
+ca-certificates
+
+# --- ネットワーク管理 (nm-applet でWiFiもGUI設定)
+network-manager
+network-manager-gnome
+
+# --- サウンド (PipeWire: 軽量・現代的)
+pipewire-audio
+wireplumber
+pavucontrol
+
+# --- 軽快化: 圧縮メモリスワップ (低メモリ機でもサクサク)
+zram-tools
+
+# --- デスクトップ基盤
+xdg-user-dirs
+xdg-utils
