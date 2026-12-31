@@ -125,10 +125,17 @@ for pkg in $BUILD_DEPS; do
 done
 if [ -n "$MISSING" ]; then
     msg "ビルド依存を導入します:$MISSING"
+    if [ "$(id -u)" -ne 0 ]; then
+        die "依存パッケージを導入できません。sudo ./build.sh で実行してください"
+    fi
     export DEBIAN_FRONTEND=noninteractive
     apt-get update
     apt-get install -y $MISSING
 fi
+
+for cmd in lb debootstrap xorriso; do
+    command -v "$cmd" >/dev/null 2>&1 || die "必要なコマンド $cmd が見つかりません。BUILD_DEPS の導入結果を確認してください"
+done
 
 #-------------------------------------------------------------
 # Windows からコピーしてきた際に実行ビットが消える問題を自動修復
